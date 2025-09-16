@@ -34,7 +34,7 @@ public class CandyManager : MonoBehaviour
         GUI.color = new Color(0f, 0f, 0f, 0.5f); // 黒・50%透明
 
         // 背景の矩形を描画
-        GUI.Box(new Rect(25, 50, 300, 50), GUIContent.none);
+        GUI.Box(new Rect(20, 50, 300, 50), GUIContent.none);
 
         GUIStyle style = new GUIStyle(GUI.skin.label);
         style.fontSize = 30; // 好きなサイズに変更
@@ -47,7 +47,7 @@ public class CandyManager : MonoBehaviour
         if (counter > 0) label = label + " (" + counter + "s)";
 
         GUI.color = originalColor; // 色を元に戻す
-        GUI.Label(new Rect(25, 50, 250, 50), label, style);
+        GUI.Label(new Rect(30, 50, 250, 50), label, style);
     }
 
     void Update()
