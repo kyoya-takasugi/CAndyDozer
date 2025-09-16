@@ -1,8 +1,14 @@
+using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
+using TMPro;
+using UnityEditor;
 
 public class Shooter : MonoBehaviour
 {
+    const int MaxShotPower = 5;
+    const int RecoverySeconds = 3;
+    int shotPower = MaxShotPower;
     public GameObject[] candyPrefabs;
     public Transform candyParentTransform;
     public CandyManager candyManager;
@@ -11,6 +17,7 @@ public class Shooter : MonoBehaviour
     public float baseWidth;
     public float fireRate = 5f; // 1秒間に5発撃てる
     private float nextFireTime = 0f;
+    public TextMeshProUGUI shotPowerText;
 
     void Update()
     {
@@ -22,6 +29,7 @@ public class Shooter : MonoBehaviour
                 nextFireTime = Time.time + 1f / fireRate;
             }
         }
+        DrawShotPower();
     }
 
     // キャンディのプレハブからランダムに一つ選ぶ
@@ -42,6 +50,7 @@ public class Shooter : MonoBehaviour
     {
         // キャンディを生成できる条件外ならばShotしない
         if (candyManager.GetCandyAmount() <= 0) return;
+        if (shotPower <= 0) return;
 
         // プレハブからCandyオブジェクトを生成
         GameObject candy = (GameObject)Instantiate(SampleCandy(), GetInstntiatePosition(), Quaternion.identity);
@@ -57,5 +66,43 @@ public class Shooter : MonoBehaviour
 
         // Candyのストックを消費
         candyManager.ConsumeCandy();
+        // ShotPowerを消費
+        ConsumePower();
+    }
+
+    /*
+    void OnGUI()
+    {
+        GUIStyle style = new GUIStyle(GUI.skin.label);
+        style.fontSize = 24; // 好きなサイズに変更
+        style.normal.textColor = Color.black;
+
+        // ShotPowerの残数を + の数で表示
+        string label = "";
+        for (int i = 0; i < shotPower; i++) label = label + "+";
+
+        GUI.Label(new Rect(40, 75, 100, 30), label, style);
+    }
+    */
+
+    void DrawShotPower()
+    {
+        string label = "";
+        for (int i = 0; i < shotPower; i++) label = label + "+";
+        shotPowerText.text = label;
+    }
+
+    void ConsumePower()
+    {
+        // ShotPowerを消費すると同時に回復のカウントをスタート
+        shotPower--;
+        StartCoroutine(RecoverPower());
+    }
+
+    IEnumerator RecoverPower()
+    {
+        // 一定数秒待った後にshotPowerを回復
+        yield return new WaitForSeconds(RecoverySeconds);
+        shotPower++;
     }
 }
