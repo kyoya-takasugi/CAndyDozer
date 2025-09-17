@@ -2911,6 +2911,7 @@ MonoBehaviour:
   - {fileID: 519138135512470746, guid: 4905cdf72e852d14ab4850b37b773049, type: 3}
   - {fileID: 519138135512470746, guid: 91cb67c8175221747bc92205f884c416, type: 3}
   - {fileID: 519138135512470746, guid: a603908ebafb1e34ba2e3453fe677c11, type: 3}
+  - {fileID: 2460039872009079995, guid: 8f1cc00cb66942147b12d1c17905ee17, type: 3}
   candyParentTransform: {fileID: 1884468766}
   candyManager: {fileID: 1925275551}
   shotForce: 560

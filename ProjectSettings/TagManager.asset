@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Candy
+  - GoldCandy
   layers:
   - Default
   - TransparentFX

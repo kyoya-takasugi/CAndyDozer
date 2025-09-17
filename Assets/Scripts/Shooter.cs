@@ -19,8 +19,9 @@ public class Shooter : MonoBehaviour
     public float fireRate;
     private float nextFireTime = 0f;
     public TextMeshProUGUI shotPowerText;
+    public int GoldCounter = 0;
 
-    void Sart()
+    void Start()
     {
         shotSound = GetComponent<AudioSource>();
     }
@@ -33,7 +34,6 @@ public class Shooter : MonoBehaviour
             {
                 Shot();
                 nextFireTime = Time.time + 1f / fireRate;
-                Debug.Log(nextFireTime);
             }
         }
         DrawShotPower();
@@ -43,6 +43,21 @@ public class Shooter : MonoBehaviour
     GameObject SampleCandy()
     {
         int index = UnityEngine.Random.Range(0, candyPrefabs.Length);
+        if (index == 4)
+        {
+            GoldCounter++;
+            index = UnityEngine.Random.Range(0, candyPrefabs.Length - 1);
+            Debug.Log(GoldCounter);
+        }
+        if (GoldCounter >= 1)
+        {
+            if (GoldCounter % 5 == 0)
+            {
+                index = 4;
+                GoldCounter++;
+                Debug.Log("GoldCandy");
+            }
+        }
         return candyPrefabs[index];
     }
 
@@ -78,6 +93,7 @@ public class Shooter : MonoBehaviour
 
         // サウンドを再生
         shotSound.Play();
+        //StartCoroutine(PlaySound());
     }
 
     /*
@@ -114,5 +130,12 @@ public class Shooter : MonoBehaviour
         // 一定数秒待った後にshotPowerを回復
         yield return new WaitForSeconds(RecoverySeconds);
         shotPower++;
+    }
+
+    IEnumerator PlaySound()
+    {
+        shotSound.Play();
+        Debug.Log("SoundPlay");
+        yield return null;
     }
 }
