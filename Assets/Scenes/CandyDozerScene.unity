@@ -2658,6 +2658,68 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1157028789}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1168927006
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1884468766}
+    m_Modifications:
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.85418075
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.15721047
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.49057156
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.07070869
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -11.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -61.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 16.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 519138135512470746, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+      propertyPath: m_Name
+      value: CandyOrengePrefab (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+--- !u!4 &1168927007 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 519138135512434938, guid: 0031b8a6d09a64e43a9121b28dcf4ceb, type: 3}
+  m_PrefabInstance: {fileID: 1168927006}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1294102973
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2919,6 +2981,7 @@ MonoBehaviour:
   baseWidth: 3.5
   fireRate: 5
   shotPowerText: {fileID: 213347031}
+  GoldCounter: 0
 --- !u!4 &1603787398
 Transform:
   m_ObjectHideFlags: 0
@@ -3466,6 +3529,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1936336038}
+  - {fileID: 1168927007}
   - {fileID: 306520674}
   - {fileID: 1609030238}
   - {fileID: 1839860028}
