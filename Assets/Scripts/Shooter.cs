@@ -9,15 +9,21 @@ public class Shooter : MonoBehaviour
     const int MaxShotPower = 5;
     const int RecoverySeconds = 3;
     int shotPower = MaxShotPower;
+    AudioSource shotSound;
     public GameObject[] candyPrefabs;
     public Transform candyParentTransform;
     public CandyManager candyManager;
     public float shotForce;
     public float shotTorque;
     public float baseWidth;
-    public float fireRate = 5f; // 1秒間に5発撃てる
+    public float fireRate;
     private float nextFireTime = 0f;
     public TextMeshProUGUI shotPowerText;
+
+    void Sart()
+    {
+        shotSound = GetComponent<AudioSource>();
+    }
 
     void Update()
     {
@@ -27,6 +33,7 @@ public class Shooter : MonoBehaviour
             {
                 Shot();
                 nextFireTime = Time.time + 1f / fireRate;
+                Debug.Log(nextFireTime);
             }
         }
         DrawShotPower();
@@ -68,6 +75,9 @@ public class Shooter : MonoBehaviour
         candyManager.ConsumeCandy();
         // ShotPowerを消費
         ConsumePower();
+
+        // サウンドを再生
+        shotSound.Play();
     }
 
     /*
